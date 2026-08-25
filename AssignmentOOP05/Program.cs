@@ -95,7 +95,76 @@
 
             #endregion
 
+            #region Part 02 — Practical
 
+            DeliveryUtilities.PrintSystemTitle("Smart Delivery Management System");
+
+            Console.WriteLine("Creating Shipments...");
+            DeliveryAddress addr1 = new DeliveryAddress("Cairo", "Main St", 123);
+            DeliveryAddress addr2 = new DeliveryAddress("Giza", "Elharam", 456);
+            DeliveryAddress addr3 = new DeliveryAddress("Berlin", "Main St", 33);
+
+            StandardShipment std = new StandardShipment("SH001", "Laptop", 3m, 80m, addr1);
+            Console.WriteLine("Standard Shipment Created");
+
+            ExpressShipment exp = new ExpressShipment("SH002", "Mobile Phone", 2m, 60m, addr2, 30m);
+            Console.WriteLine("Express Shipment Created");
+
+            InternationalShipment intl = new InternationalShipment("SH003", "Television", 8m, 120m, addr3, "Germany", 100m);
+            Console.WriteLine("International Shipment Created");
+
+            Console.WriteLine($"Total Shipments Created: {Shipment.GetTotalShipmentCreated()}");
+
+            DeliveryUtilities.PrintSystemTitle("Object Copying");
+            Shipment assignedRef = std;
+            Console.WriteLine($"Original Shipment {std.TrackingCode}");
+            Console.WriteLine($"Assigned Shipment {assignedRef.TrackingCode}");
+            Console.WriteLine($"Same Object: {object.ReferenceEquals(std, assignedRef)}");
+
+            DeliveryUtilities.PrintSystemTitle("Shallow Copy");
+            StandardShipment shallowClone = (StandardShipment)std.ShallowCopy();
+            Console.WriteLine($"Original Shipment Address: {std.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address  : {shallowClone.Destination.City}");
+
+            Console.WriteLine("Changing copied shipment address...");
+            shallowClone.Destination.City = "Giza";
+            Console.WriteLine($"Original Shipment Address: {std.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address  : {shallowClone.Destination.City}");
+            Console.WriteLine($"Same DeliveryAddress Object: {object.ReferenceEquals(std.Destination, shallowClone.Destination)}");
+
+            std.Destination.City = "Cairo";
+
+            DeliveryUtilities.PrintSystemTitle("Deep Copy");
+            StandardShipment deepClone = (StandardShipment)std.DeepCopy();
+            Console.WriteLine($"Original Shipment Address: {std.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address  : {deepClone.Destination.City}");
+
+            Console.WriteLine("Changing copied shipment address...");
+            deepClone.Destination.City = "Giza";
+            Console.WriteLine($"Original Shipment Address: {std.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address  : {deepClone.Destination.City}");
+            Console.WriteLine($"Same DeliveryAddress Object: {object.ReferenceEquals(std.Destination, deepClone.Destination)}");
+
+            DeliveryUtilities.PrintSystemTitle("Extension Methods");
+            Console.WriteLine(std.GetSummary());
+            Console.WriteLine(exp.GetSummary());
+            Console.WriteLine(intl.GetSummary());
+            Console.WriteLine($"SH001 Is Delivered: {std.IsDelivered()}");
+            Console.WriteLine($"SH003 Is Delivered: {intl.IsDelivered()}");
+
+            DeliveryUtilities.PrintSystemTitle("Partial Method");
+            std.UpdateTrackingStatus("Out For Delivery");
+            std.UpdateTrackingStatus("Delivered");
+
+            DeliveryCenter center = new DeliveryCenter("Giza");
+            center.AddShipment(std);
+            center.AddShipment(exp);
+            center.AddShipment(intl);
+
+
+            // Trying To Make This Assignment With Helping AI and What I Understand , There Is Some Codes I Did Not Understand. 
+
+            #endregion
         }
     }
     }
